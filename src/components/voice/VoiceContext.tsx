@@ -338,10 +338,22 @@ export const VoiceProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 };
 
+const defaultVoiceContextValue: VoiceContextValue = {
+  state: "idle",
+  transcript: "",
+  lastCommand: null,
+  panelOpen: false,
+  isSupported: false,
+  pendingAction: null,
+  toggleListening: () => {},
+  togglePanel: () => {},
+  confirmDestructiveAction: () => {},
+  cancelDestructiveAction: () => {},
+  processSpokenPhrase: () => {},
+};
+
 export const useVoiceContext = (): VoiceContextValue => {
   const context = useContext(VoiceContext);
-  if (!context) {
-    throw new Error("useVoiceContext must be used within a VoiceProvider");
-  }
-  return context;
+  return context || defaultVoiceContextValue;
 };
+
